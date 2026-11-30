@@ -161,7 +161,9 @@ describe('dependency audit overrides', () => {
     const { pnpm } = readManifest();
 
     expect(pnpm?.overrides ?? {}).toEqual(expect.objectContaining({
-      'node-forge': 'https://github.com/digitalbazaar/forge/archive/ceba34402e329f0365134f23fe19898756527d65.tar.gz',
+      'node-forge': '>=1.4.4',
+      'vite': '>=8.3.3',
+      'follow-redirects': '>=1.16.2',
       'brace-expansion': '>=5.0.11',
       'engine.io': '>=6.6.10',
       'source-map-js': '>=1.2.2',
@@ -187,7 +189,9 @@ describe('dependency audit overrides', () => {
   it('commits a lockfile resolved to the patched versions', () => {
     const lockfile = readText(LOCKFILE_PATH);
 
-    expect(lockfile).toContain('node-forge@https://github.com/digitalbazaar/forge/archive/ceba34402e329f0365134f23fe19898756527d65.tar.gz:');
+    expect(lockfile).toContain('node-forge@1.4.4:');
+    expect(lockfile).toContain('vite@8.4.0:');
+    expect(lockfile).toContain('follow-redirects@1.16.3:');
     expect(lockfile).toContain('brace-expansion@5.0.12:');
     expect(lockfile).toContain('engine.io@6.6.11:');
     expect(lockfile).toContain('source-map-js@1.2.2:');
@@ -195,5 +199,15 @@ describe('dependency audit overrides', () => {
     expect(lockfile).toContain("'@capacitor/core@8.5.3':");
     expect(lockfile).toContain("'@capacitor/ios@8.5.3(@capacitor/core@8.5.3)':");
     expect(lockfile).toContain("'@capacitor/android@8.5.3(@capacitor/core@8.5.3)':");
+  });
+
+  // .pnpmfile.cjs links sibling @anupheaus checkouts during a local install. A lockfile committed from that install
+  // drops the registry versions, so CI re-resolves them fresh and can pull in releases nothing here was tested with.
+  it('commits a lockfile resolved from the registry, not from local sibling links', () => {
+    const lockfile = readText(LOCKFILE_PATH);
+
+    expect(lockfile).not.toContain('link:../');
+    expect(lockfile).toMatch(/^ {2}'@anupheaus\/common@\d/m);
+    expect(lockfile).toMatch(/^ {2}'@anupheaus\/react-ui@\d/m);
   });
 });
