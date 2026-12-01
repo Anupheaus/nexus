@@ -165,7 +165,9 @@ describe('dependency audit overrides', () => {
       'vite': '>=8.3.3',
       'follow-redirects': '>=1.16.2',
       'brace-expansion': '>=5.0.11',
-      'engine.io': '>=6.6.10',
+      'engine.io': '>=6.6.13',
+      'ws': '>=8.23.0',
+      'cross-spawn': '^7.1.2',
       'source-map-js': '>=1.2.2',
       'qs': '>=6.16.0',
       '@capacitor/core': '>=8.5.3',
@@ -193,7 +195,9 @@ describe('dependency audit overrides', () => {
     expect(lockfile).toContain('vite@8.4.0:');
     expect(lockfile).toContain('follow-redirects@1.16.3:');
     expect(lockfile).toContain('brace-expansion@5.0.12:');
-    expect(lockfile).toContain('engine.io@6.6.11:');
+    expect(lockfile).toContain('engine.io@6.6.13:');
+    expect(lockfile).toContain('ws@8.23.1:');
+    expect(lockfile).toContain('cross-spawn@7.1.2:');
     expect(lockfile).toContain('source-map-js@1.2.2:');
     expect(lockfile).toContain('qs@6.16.0:');
     expect(lockfile).toContain("'@capacitor/core@8.5.3':");
